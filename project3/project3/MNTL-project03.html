@@ -1,0 +1,1130 @@
+<html>
+
+<head>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+
+      font-size: 62.5%;
+
+      --primary-text-color: #FFFFFF;
+      --logo-font: 'Playfair Display', serif;
+      --body-font: 'Roboto', sans-serif;
+    }
+
+    body {
+      font-family: var(--body-font);
+      color: var(--primary-text-color);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .hero-container {
+      height: 100vh;
+      width: 100vw;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      background-image: url(images\mountaine-photo.png);
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-blend-mode: multiply;
+      background-color: rgba(0, 0, 0, 0.3);
+    }
+
+
+    .main-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      padding: 3rem 6rem;
+      width: 100%;
+      position: relative;
+      z-index: 10;
+    }
+
+    .logo {
+      font-family: var(--logo-font);
+      font-size: 3rem;
+      font-weight: 900;
+    }
+
+    .main-nav ul {
+      list-style: none;
+      display: flex;
+      gap: 4rem;
+    }
+
+    main-nav a,
+    .account-link a {
+      text-decoration: none;
+      color: var(--primary-text-color);
+      font-size: 1.6rem;
+      font-weight: 700;
+      opacity: 0.8;
+      transition: opacity 0.3s;
+    }
+
+    .main-nav a:hover,
+    .account-link a:hover {
+      opacity: 1;
+    }
+
+
+    .social-sidebar {
+      position: absolute;
+
+      left: 6rem;
+      top: 30vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 5;
+    }
+
+    .follow-text {
+      transform: rotate(-90deg);
+      white-space: nowrap;
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 8rem;
+      letter-spacing: 0.2rem;
+    }
+
+    .social-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+
+    .hero-content {
+
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+
+      max-width: 65vw;
+      padding-top: 5rem;
+
+    }
+
+    .tagline {
+      font-size: 5rem;
+      font-weight: 10;
+      letter-spacing: 0.1rem;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+
+    .hero-content h1 {
+      font-size: 5vw;
+      font-family: var(--logo-font);
+      line-height: 1.1;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+
+    scroll-indicator {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      position: absolute;
+      bottom: -15vh;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    .arrow-icon {
+      font-size: 2rem;
+    }
+
+
+    @media (max-width: 768px) {
+
+
+      .main-header {
+        padding: 2rem 3rem;
+      }
+
+
+      .main-nav {
+        display: none;
+
+      }
+
+
+      .social-sidebar {
+        left: 2rem;
+        top: 20vh;
+      }
+
+
+      .hero-content h1 {
+        font-size: 10vw;
+      }
+
+      .hero-content {
+        max-width: 90vw;
+      }
+    }
+
+
+
+
+
+
+    .hiker-level-section {
+
+      padding: 10rem 0;
+      display: flex;
+      justify-content: center;
+      background-color: white;
+    }
+
+    .hiker-level-card {
+
+      max-width: 120rem;
+      width: 90%;
+
+
+      display: grid;
+
+      grid-template-columns: 3fr 2fr;
+
+
+      gap: 0;
+
+
+      box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.1);
+    }
+
+
+    .card-image-panel {
+
+      overflow: hidden;
+      height: 100%;
+    }
+
+    .card-image-panel img {
+      width: 100%;
+      height: 100%;
+
+      object-fit: cover;
+      display: block;
+    }
+
+
+    .card-content-panel {
+      background-color: #2D2D2D;
+      color: white;
+      padding: 8rem 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+
+    .number-overlay {
+      position: absolute;
+
+      top: 0;
+      left: 2rem;
+      font-size: 15rem;
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.08);
+      line-height: 1;
+      z-index: 1;
+      user-select: none;
+    }
+
+
+    .card-content-panel .tag-line {
+      font-size: 1.4rem;
+      color: #4CAF50;
+      letter-spacing: 0.3rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card-content-panel h2 {
+      font-size: 4rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 3rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card-content-panel .body-text {
+      font-size: 1.6rem;
+      margin-bottom: 4rem;
+      opacity: 0.8;
+      position: relative;
+      z-index: 2;
+    }
+
+
+    .read-more-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      color: #4CAF50;
+      font-size: 1.6rem;
+      font-weight: 700;
+      transition: gap 0.3s;
+      position: relative;
+      z-index: 2;
+    }
+
+    .read-more-link:hover {
+      gap: 1.5rem;
+    }
+
+
+    @media (max-width: 768px) {
+      .hiker-level-section {
+        padding: 5rem 0;
+      }
+
+      .hiker-level-card {
+        grid-template-columns: 1fr;
+        width: 100%;
+      }
+
+
+      .card-image-panel {
+        order: 1;
+        height: 30rem;
+      }
+
+      .card-content-panel {
+        order: 2;
+        padding: 5rem 3rem;
+      }
+
+      .number-overlay {
+        font-size: 10rem;
+        top: -1rem;
+      }
+    }
+
+
+
+
+    .hiker-level-section {
+
+      padding: 10rem 0;
+      display: flex;
+      justify-content: center;
+      background-color: white;
+    }
+
+    .hiker-level-card {
+      /* Set a max width for the whole card using rem */
+      max-width: 120rem;
+      width: 90%;
+
+      /* Use CSS Grid for the two-column split layout */
+      display: grid;
+      /* Two columns: one taking 60% for content, one taking 40% for the image */
+      grid-template-columns: 3fr 2fr;
+      /* Ratio approx 60/40 */
+
+      /* Ensure no gaps between the panels */
+      gap: 0;
+
+      /* Optional: Subtle shadow to make the card stand out */
+      box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.1);
+    }
+
+    /* --- Image Panel --- */
+    .card-image-panel {
+      /* Forces the image to take up all available space in its grid cell */
+      overflow: hidden;
+      height: 100%;
+      /* Ensures it matches the height of the content panel */
+    }
+
+    .card-image-panel img {
+      width: 100%;
+      height: 100%;
+      /* Ensure image covers the area without distortion */
+      object-fit: cover;
+      display: block;
+    }
+
+    /* --- Content Panel --- */
+    .card-content-panel {
+      background-color: #2D2D2D;
+      /* Dark background color from the design */
+      color: white;
+      padding: 8rem 6rem;
+      /* Padding inside the dark box */
+      position: relative;
+      overflow: hidden;
+      /* To contain the number overlay */
+    }
+
+    /* Large Number Overlay */
+    .number-overlay {
+      position: absolute;
+      /* Position it slightly to the top-left */
+      top: 0;
+      left: 2rem;
+      font-size: 15rem;
+      /* Large font size */
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.08);
+      /* Very light, transparent white/gray */
+      line-height: 1;
+      /* Keep text tight */
+      z-index: 1;
+      /* Keep it behind the main content */
+      user-select: none;
+      /* Prevent selection */
+    }
+
+    /* --- Text Styles --- */
+    .card-content-panel .tag-line {
+      font-size: 1.4rem;
+      color: #4CAF50;
+      /* A distinct green color for the tag/accent */
+      letter-spacing: 0.3rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      position: relative;
+      /* Brings it above the number overlay */
+      z-index: 2;
+    }
+
+    .card-content-panel h2 {
+      font-size: 4rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 3rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card-content-panel .body-text {
+      font-size: 1.6rem;
+      margin-bottom: 4rem;
+      opacity: 0.8;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Read More Link */
+    .read-more-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      color: #4CAF50;
+      /* Green color for the link */
+      font-size: 1.6rem;
+      font-weight: 700;
+      transition: gap 0.3s;
+      position: relative;
+      z-index: 2;
+    }
+
+    .read-more-link:hover {
+      gap: 1.5rem;
+      /* Slight shift on hover */
+    }
+
+    /* --- Media Query for Mobile (Stacking the content) --- */
+    @media (max-width: 768px) {
+      .hiker-level-section {
+        padding: 5rem 0;
+      }
+
+      .hiker-level-card {
+        /* Change from 2 columns to 1 column on small screens */
+        grid-template-columns: 1fr;
+        width: 100%;
+      }
+
+      /* Move the image panel to the top of the stack */
+      .card-image-panel {
+        order: 1;
+        height: 30rem;
+        /* Fixed height for image on mobile */
+      }
+
+      .card-content-panel {
+        order: 2;
+        padding: 5rem 3rem;
+      }
+
+      .number-overlay {
+        font-size: 10rem;
+        top: -1rem;
+      }
+    }
+
+
+
+
+
+    hiker-level-section {
+      /* Adjust padding to center the card or align it according to your full design */
+      padding: 10rem 0;
+      display: flex;
+      justify-content: center;
+      background-color: white;
+      /* Assuming a white background for the page */
+    }
+
+    .hiker-level-card {
+      /* Set a max width for the whole card using rem */
+      max-width: 120rem;
+      width: 90%;
+
+      /* Use CSS Grid for the two-column split layout */
+      display: grid;
+      /* Two columns: one taking 60% for content, one taking 40% for the image */
+      grid-template-columns: 3fr 2fr;
+      /* Ratio approx 60/40 */
+
+      /* Ensure no gaps between the panels */
+      gap: 0;
+
+      /* Optional: Subtle shadow to make the card stand out */
+      box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.1);
+    }
+
+    /* --- Image Panel --- */
+    .card-image-panel {
+      /* Forces the image to take up all available space in its grid cell */
+      overflow: hidden;
+      height: 100%;
+      /* Ensures it matches the height of the content panel */
+    }
+
+    .card-image-panel img {
+      width: 100%;
+      height: 100%;
+      /* Ensure image covers the area without distortion */
+      object-fit: cover;
+      display: block;
+    }
+
+    /* --- Content Panel --- */
+    .card-content-panel {
+      background-color: #2D2D2D;
+      /* Dark background color from the design */
+      color: white;
+      padding: 8rem 6rem;
+      /* Padding inside the dark box */
+      position: relative;
+      overflow: hidden;
+      /* To contain the number overlay */
+    }
+
+    /* Large Number Overlay */
+    .number-overlay {
+      position: absolute;
+      /* Position it slightly to the top-left */
+      top: 0;
+      left: 2rem;
+      font-size: 15rem;
+      /* Large font size */
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.08);
+      /* Very light, transparent white/gray */
+      line-height: 1;
+      /* Keep text tight */
+      z-index: 1;
+      /* Keep it behind the main content */
+      user-select: none;
+      /* Prevent selection */
+    }
+
+    /* --- Text Styles --- */
+    .card-content-panel .tag-line {
+      font-size: 1.4rem;
+      color: #4CAF50;
+      /* A distinct green color for the tag/accent */
+      letter-spacing: 0.3rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      position: relative;
+      /* Brings it above the number overlay */
+      z-index: 2;
+    }
+
+    .card-content-panel h2 {
+      font-size: 4rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 3rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card-content-panel .body-text {
+      font-size: 1.6rem;
+      margin-bottom: 4rem;
+      opacity: 0.8;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Read More Link */
+    .read-more-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      color: #4CAF50;
+      /* Green color for the link */
+      font-size: 1.6rem;
+      font-weight: 700;
+      transition: gap 0.3s;
+      position: relative;
+      z-index: 2;
+    }
+
+    .read-more-link:hover {
+      gap: 1.5rem;
+      /* Slight shift on hover */
+    }
+
+    /* --- Media Query for Mobile (Stacking the content) --- */
+    @media (max-width: 768px) {
+      .hiker-level-section {
+        padding: 5rem 0;
+      }
+
+      .hiker-level-card {
+        /* Change from 2 columns to 1 column on small screens */
+        grid-template-columns: 1fr;
+        width: 100%;
+      }
+
+      /* Move the image panel to the top of the stack */
+      .card-image-panel {
+        order: 1;
+        height: 30rem;
+        /* Fixed height for image on mobile */
+      }
+
+      .card-content-panel {
+        order: 2;
+        padding: 5rem 3rem;
+      }
+
+      .number-overlay {
+        font-size: 10rem;
+        top: -1rem;
+      }
+    }
+
+
+
+
+
+
+
+
+
+    /* --- Hiking Gear Section Styling (Reusing .hiker-level-section styles for consistency) --- */
+    .hiking-gear-section {
+      padding: 10rem 0;
+      display: flex;
+      justify-content: center;
+      background-color: white;
+    }
+
+    .hiking-gear-card {
+      max-width: 120rem;
+      width: 90%;
+
+      display: grid;
+      /* Image on the left (2fr), Content on the right (3fr) */
+      grid-template-columns: 2fr 3fr;
+      /* Reversed column order */
+
+      gap: 0;
+      box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.1);
+    }
+
+    /* --- Image Panel for Hiking Gear Card --- */
+    .hiking-gear-card .card-image-panel {
+      overflow: hidden;
+      height: 100%;
+    }
+
+    .hiking-gear-card .card-image-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* --- Content Panel for Hiking Gear Card --- */
+    /* This panel will largely reuse styles from the previous card's content panel,
+   but we'll override the number and potentially other minor details. */
+    .hiking-gear-card .card-content-panel {
+      background-color: #2D2D2D;
+      /* Dark background color */
+      color: white;
+      padding: 8rem 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Large Number Overlay - Specific to this card for '02' */
+    .hiking-gear-card .number-overlay {
+      position: absolute;
+      top: 0;
+      /* Adjust 'left' or 'right' depending on preferred position */
+      left: 2rem;
+      font-size: 15rem;
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.08);
+      line-height: 1;
+      z-index: 1;
+      user-select: none;
+    }
+
+    /* Horizontal line under the tag-line (HIKING ESSENTIALS) */
+    .hiking-gear-card .tag-line {
+      font-size: 1.4rem;
+      color: #4CAF50;
+      letter-spacing: 0.3rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 2;
+      /* Add the horizontal line */
+      padding-left: 6rem;
+      /* Space for the line */
+    }
+
+    /* Pseudo-element for the line */
+    .hiking-gear-card .tag-line::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 4rem;
+      /* Length of the line */
+      height: 0.2rem;
+      /* Thickness of the line */
+      background-color: #4CAF50;
+      /* Color of the line */
+    }
+
+
+    .hiking-gear-card h2 {
+      font-size: 4rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 3rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hiking-gear-card .body-text {
+      font-size: 1.6rem;
+      margin-bottom: 4rem;
+      opacity: 0.8;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hiking-gear-card .read-more-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      color: #4CAF50;
+      font-size: 1.6rem;
+      font-weight: 700;
+      transition: gap 0.3s;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hiking-gear-card .read-more-link:hover {
+      gap: 1.5rem;
+    }
+
+    /* --- Media Query for Mobile (Stacking the content) --- */
+    @media (max-width: 768px) {
+      .hiking-gear-section {
+        padding: 5rem 0;
+      }
+
+      .hiking-gear-card {
+        grid-template-columns: 1fr;
+        /* Stack vertically */
+        width: 100%;
+      }
+
+      .hiking-gear-card .card-image-panel {
+        order: 1;
+        /* Image on top */
+        height: 30rem;
+      }
+
+      .hiking-gear-card .card-content-panel {
+        order: 2;
+        /* Content below */
+        padding: 5rem 3rem;
+      }
+
+      .hiking-gear-card .number-overlay {
+        font-size: 10rem;
+        top: -1rem;
+      }
+
+      .hiking-gear-card .tag-line {
+        padding-left: 5rem;
+        /* Adjust for smaller screens */
+      }
+
+      .hiking-gear-card .tag-line::before {
+        width: 3rem;
+        /* Shorter line on mobile */
+      }
+    }
+
+
+
+
+
+/* --- Footer Styling --- */
+.main-footer {
+    background-color: #0B1D26; /* Very dark/black background from the design */
+    color: white;
+    padding: 10rem 0 5rem 0; /* Top padding is larger than bottom */
+}
+
+.footer-container {
+    max-width: 140rem; /* Wide enough container */
+    margin: 0 auto;
+    padding: 0 5rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 4rem;
+}
+
+.footer-col {
+    /* Base font size for text elements */
+    font-size: 1.6rem; 
+}
+
+/* --- Column 1: Company Info --- */
+.company-info {
+    max-width: 40rem; /* Controls the width of the main text block */
+    flex-shrink: 0; /* Prevents this column from shrinking too much */
+}
+
+.company-info .logo {
+    font-size: 2.8rem;
+    font-weight: 900;
+    margin-bottom: 2rem;
+}
+
+.company-info .tagline {
+    opacity: 0.7;
+    margin-bottom: 10rem;
+    line-height: 1.5;
+}
+
+.company-info .copyright {
+    opacity: 0.5;
+    font-size: 1.4rem;
+}
+
+
+/* --- Link Groups (Columns 2 & 3) --- */
+.link-group h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #FBD784; /* Accent color for headings */
+    margin-bottom: 2rem;
+}
+
+.link-group ul {
+    list-style: none;
+}
+
+.link-group li {
+    margin-bottom: 1rem;
+}
+
+.link-group a {
+    text-decoration: none;
+    color: white;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+.link-group a:hover {
+    opacity: 1;
+}
+
+
+/* --- Media Query for Mobile/Tablet (Stacking Columns) --- */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column; /* Stack columns vertically */
+        gap: 4rem;
+    }
+    
+    .company-info {
+        max-width: 100%;
+        margin-bottom: 2rem;
+    }
+    
+    .company-info .tagline {
+        margin-bottom: 4rem; /* Reduce spacing on mobile */
+    }
+}
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  </style>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MNTN - Hiking Guide</title>
+  <link rel="stylesheet" href="styles.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&family=Playfair+Display:wght@700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+
+
+  <div class="hero-container">
+    <!-- <img src="images\sky-photo.png" alt=""> -->
+    <!-- <img src="images\himalaya-photo.png" alt=""> -->
+
+    <header class="main-header">
+      <div class="logo">MNTN</div>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="#">Equipment</a></li>
+          <li><a href="#">About us</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </nav>
+      <div class="account-link">
+        <a href="#">Account</a>
+      </div>
+    </header>
+
+    <div class="social-sidebar">
+      <span class="follow-text">Follow us</span>
+      <a href="#" class="social-icon">In</a>
+      <a href="#" class="social-icon">Tw</a>
+    </div>
+
+    <section class="hero-content">
+      <p class="tagline">A HIKING GUIDE</p>
+      <h1>Be Prepared For The
+        Mountains And Beyond!</h1>
+      <div class="scroll-indicator">
+        <span>scroll down</span>
+        <span class="arrow-icon">↓</span>
+      </div>
+    </section>
+
+  </div>
+
+
+
+  <section class="hiker-level-section">
+    <div class="hiker-level-card">
+
+      <div class="card-image-panel">
+        <img src="hiker-photo.png" alt="Hiker on a mountain path">
+      </div>
+
+      <div class="card-content-panel">
+
+        <div class="number-overlay">01</div>
+
+        <p class="tag-line">GET STARTED</p>
+        <h2>What level of hiker are you?</h2>
+
+        <p class="body-text">
+          Determining what level of hiker you are can be an important tool when
+          planning future hikes. This hiking level guide will help you plan hikes
+          according to different hike ratings set by various websites like All Trails and
+          Modern Hiker. What type of hiker are you – novice, moderate, advanced,
+          moderate, expert, or expert backpacker?
+        </p>
+
+        <a href="#" class="read-more-link">
+          read more
+          <span class="arrow-icon">→</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+
+
+
+
+  <section class="hiking-gear-section">
+    <div class="hiking-gear-card">
+
+      <div class="card-image-panel">
+        <img src="hiker-photo2.jpg" alt="Hiker overlooking mountains">
+      </div>
+
+      <div class="card-content-panel">
+
+        <div class="number-overlay">02</div>
+
+        <p class="tag-line">HIKING ESSENTIALS</p>
+        <h2>Picking the right Hiking Gear!</h2>
+
+        <p class="body-text">
+          The nice thing about beginning hiking is that you don't really need any
+          special gear, you can probably get away with things you already have.
+          Let's start with clothing. A typical mistake hiking beginners make is to wear
+          jeans and regular clothes, which will get heavy and chafe wif they get
+          sweaty or wet.
+        </p>
+
+        <a href="#" class="read-more-link">
+          read more
+          <span class="arrow-icon">→</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+
+
+
+
+
+  <section class="hiker-level-section">
+    <div class="hiker-level-card">
+
+      <div class="card-image-panel">
+        <img src="hiker-photo3.png" alt="Hiker on a mountain path">
+      </div>
+
+      <div class="card-content-panel">
+
+        <div class="number-overlay">01</div>
+
+        <p class="tag-line">GET STARTED</p>
+        <h2>What level of hiker are you?</h2>
+
+        <p class="body-text">
+          To start, print out the hiking guide and map. If it’s raining, throw them in a Zip-Lock bag. Read over the guide, study the map, and have a good idea of what to expect. I like to know what my next landmark is as I hike. For example, I’ll read the guide and know that say, in a mile, I make a right turn at the junction..
+        </p>
+
+        <a href="#" class="read-more-link">
+          read more
+          <span class="arrow-icon">→</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+
+
+
+
+
+
+  <footer class="main-footer">
+    <div class="footer-container">
+        
+        <div class="footer-col company-info">
+            <div class="logo">MNTN</div>
+            <p class="tagline">Get out there & discover your next steps, mountain & destination!</p>
+            <p class="copyright">Copyright 2023 MNTN, Inc. Terms & Privacy</p>
+        </div>
+
+        <div class="footer-col link-group">
+            <h3>More on The Blog</h3>
+            <ul>
+                <li><a href="#">About MNTN</a></li>
+                <li><a href="#">Contributors & Writers</a></li>
+                <li><a href="#">Write For Us</a></li>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col link-group">
+            <h3>More on MNTN</h3>
+            <ul>
+                <li><a href="#">The Team</a></li>
+                <li><a href="#">Jobs</a></li>
+                <li><a href="#">Press</a></li>
+            </ul>
+        </div>
+
+    </div>
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>
